@@ -1,5 +1,29 @@
 # Accessible Book Reader
 
+## update October 16th, 2026 — Custom PN5180 board
+
+A custom PN5180 PCBA now replaces the manually modified breakout board,
+eliminating the need to cut traces and solder two additional boards onto it.
+It also replaces the separate
+[`pn5180_adapter`](hardware/electronics/pn5180_adapter),
+[`pn5180_adapter_m`](hardware/electronics/pn5180_adapter_m), and
+[`pn5180_relais`](hardware/electronics/pn5180_relais) boards.
+
+The new board includes the matching 10-pin IDC connector for the Raspberry
+Pi wiring and a relay that disconnects the antenna when it is not needed,
+preventing interference with the second NFC reader.
+
+[Design and manufacturing files](hardware/electronics/pn5180_board) are
+available for assembly by a service such as JLCPCB. Only the relay, IDC
+connector, 3-pin female header for the antenna connection, and capacitor C23
+need to be soldered manually.
+
+C23 is a ceramic capacitor for fine-tuning the antenna, with an approximate
+value of 10 pF. Determine its exact value experimentally by optimising the
+NFC reader's range with an ISO14443A tag.
+
+![Custom PN5180 board with integrated antenna relay and 10-pin IDC connector](images/img0050.jpg)
+
 ## update October 3rd, 2026
 
 The design files (`.f3z` / `.f3d`) and corresponding STL files for `front`,

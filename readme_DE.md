@@ -1,5 +1,30 @@
 # Accessible Book Reader
 
+## Update vom 16. Oktober 2026 — Eigene PN5180-Platine
+
+Eine eigens entwickelte PN5180-PCBA ersetzt nun das manuell modifizierte
+Breakout-Board. Das Auftrennen von Leiterbahnen und Auflöten zweier
+Zusatzplatinen entfällt damit. Sie ersetzt außerdem die separaten Platinen
+[`pn5180_adapter`](hardware/electronics/pn5180_adapter),
+[`pn5180_adapter_m`](hardware/electronics/pn5180_adapter_m) und
+[`pn5180_relais`](hardware/electronics/pn5180_relais).
+
+Die neue Platine enthält den passenden 10-poligen IDC-Verbinder für die
+Verkabelung zum Raspberry Pi sowie ein Relais, das die Antenne bei
+Nichtgebrauch von der Schaltung trennt. Dadurch werden Störungen des zweiten
+NFC-Lesers verhindert.
+
+Die [Entwicklungs- und Fertigungsdaten](hardware/electronics/pn5180_board)
+stehen für die Bestückung beispielsweise bei JLCPCB bereit. Lediglich das
+Relais, der IDC-Verbinder, eine 3-polige Buchsenleiste für den
+Antennenanschluss und der Kondensator C23 müssen manuell verlötet werden.
+
+C23 dient zur Feinabstimmung der Antenne. Der Keramikkondensator sollte
+etwa 10 pF haben. Der genaue Wert wird experimentell ermittelt, indem die
+Reichweite des NFC-Lesers mit einem ISO14443A-Tag optimiert wird.
+
+![Eigene PN5180-Platine mit integriertem Antennenrelais und 10-poligem IDC-Verbinder](images/img0050.jpg)
+
 ## Update vom 3. Oktober 2026
 
 Die Konstruktionsdateien (`.f3z` / `.f3d`) und zugehörigen STL-Dateien für
